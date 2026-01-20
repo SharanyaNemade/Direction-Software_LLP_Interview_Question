@@ -1,0 +1,260 @@
+Give me interview grade answers for the following Java Questions:-
+
+
+(1) What is the role of setter and getter ?
+(2) Can constructor be inherited? If yes why if not why?
+(3) Describe 4 major pillars of OOP
+(4) What is Abstraction and how it is achieved ? 
+(5) What is Abstraction and how it is Inheritance ? 
+(6) Explain difference between Constructor Overloading and Overriding ? 
+
+
+
+
+
+
+
+1) What is the role of setter and getter?
+
+Answer:
+Setters and getters are methods used to access and modify private variables of a class in a controlled manner.
+
+Getter retrieves the value of a private field.
+
+Setter updates the value of a private field with validation if required.
+
+Role / Importance:
+
+Supports Encapsulation by keeping fields private.
+
+Provides controlled access to data.
+
+Allows validation logic before setting values.
+
+Makes the class flexible and maintainable (internal changes won’t affect external code).
+
+Example:
+
+class Employee {
+    private int salary;
+
+    public int getSalary() {
+        return salary;
+    }
+
+    public void setSalary(int salary) {
+        if (salary > 0)
+            this.salary = salary;
+    }
+}
+
+2) Can a constructor be inherited? If yes why, if not why?
+
+Answer:
+No, constructors cannot be inherited in Java.
+
+Reason:
+
+Constructors are used to initialize an object of the same class.
+
+Inheritance is meant for sharing behavior, not object creation.
+
+A constructor’s name is always the same as its class name, so it cannot belong to a subclass.
+
+Important Note:
+
+Although constructors are not inherited, a subclass can call a superclass constructor using super().
+
+Example:
+
+class Parent {
+    Parent() {
+        System.out.println("Parent Constructor");
+    }
+}
+
+class Child extends Parent {
+    Child() {
+        super(); // calls Parent constructor
+        System.out.println("Child Constructor");
+    }
+}
+
+3) Describe the 4 major pillars of OOP
+
+Answer:
+The four major pillars of Object-Oriented Programming are:
+
+1. Encapsulation
+
+Wrapping data and methods into a single unit (class).
+
+Achieved using private variables and public methods.
+
+Improves security and maintainability.
+
+2. Inheritance
+
+One class acquires properties and behavior of another class.
+
+Promotes code reusability.
+
+Achieved using the extends keyword.
+
+3. Polymorphism
+
+Ability of an object to take many forms.
+
+Achieved through:
+
+Method Overloading (compile-time)
+
+Method Overriding (runtime)
+
+4. Abstraction
+
+Hiding implementation details and showing only essential features.
+
+Achieved using abstract classes and interfaces.
+
+4) What is Abstraction and how is it achieved?
+
+Answer:
+Abstraction is the process of hiding internal implementation details and exposing only the necessary functionality to the user.
+
+Why Abstraction?
+
+Reduces complexity
+
+Improves security
+
+Enhances maintainability
+
+How it is achieved in Java:
+
+1. Abstract Classes
+
+Can have abstract and non-abstract methods.
+
+Partial abstraction.
+
+abstract class Vehicle {
+    abstract void start();
+}
+
+2. Interfaces
+
+Achieves 100% abstraction (before Java 8).
+
+Contains abstract methods (and default/static methods from Java 8).
+
+interface Vehicle {
+    void start();
+}
+
+
+Real-world Example:
+Using a car’s accelerator without knowing how the engine works.
+
+
+
+
+
+
+
+
+
+
+5) What is Abstraction and how is it achieved using Inheritance?
+
+Answer:
+
+Abstraction is the concept of hiding implementation details and exposing only essential behavior to the user.
+
+In Java, Abstraction is achieved using Inheritance when:
+
+A child class inherits an abstract class or interface
+
+The child class provides implementations for the abstract methods
+
+How Inheritance helps Abstraction:
+
+The abstract class or interface defines what to do
+
+The child class defines how to do it
+
+This separation enforces abstraction
+
+Example using Abstract Class
+abstract class Shape {
+    abstract void draw();  // abstract behavior
+}
+
+class Circle extends Shape {
+    void draw() {
+        System.out.println("Drawing Circle");
+    }
+}
+
+
+✔ The user interacts with Shape, not the implementation
+✔ Inheritance ensures abstraction is implemented correctly
+
+Example using Interface
+interface Vehicle {
+    void start();
+}
+
+class Car implements Vehicle {
+    public void start() {
+        System.out.println("Car starts with key");
+    }
+}
+
+
+Conclusion:
+Inheritance enables abstraction by forcing subclasses to implement abstract behaviors defined by a parent.
+
+6) Difference between Constructor Overloading and Overriding
+
+Answer:
+
+Feature	Constructor Overloading	Constructor Overriding
+Definition	Multiple constructors in the same class with different parameters	Not possible in Java
+Class scope	Same class	Not applicable
+Parameters	Must be different	Not applicable
+Inheritance	Not required	Constructors cannot be overridden
+Purpose	Initialize objects in different ways	N/A
+Constructor Overloading Example
+class Student {
+    Student() {
+        System.out.println("Default Constructor");
+    }
+
+    Student(int id) {
+        System.out.println("Parameterized Constructor");
+    }
+}
+
+
+✔ Same constructor name
+✔ Different parameter list
+✔ Valid and commonly used
+
+Why Constructor Overriding is NOT possible
+
+Constructors are not inherited
+
+Constructor name is always the class name
+
+Overriding requires inheritance and same method signature
+
+Important Interview Point:
+
+A subclass can call a superclass constructor using super(), but this is not overriding.
+
+One-Line Interview Summary
+
+Constructor Overloading: Possible, same class, different parameters
+
+Constructor Overriding: Not possible in Java
